@@ -19,7 +19,8 @@ Team data folder (survives plugin updates): `<user home>/.claude/shakaiteam/` �
 Learned craft: `../../library/` (techniques, reference index, scorecard). A copy in the data folder's `library/` wins, because it's newer. Reusable code: `../../toolkit/README.md`.
 
 ## Step 0 — Sync (silent)
-Run the **pull** step of `../sync/SKILL.md`. If the data folder is empty and no memory repo exists yet, mention `/shakaiteam:sync setup` once in the final report. Don't block the task.
+The plugin's SessionStart hook (`hooks/memory_start.sh`) has already prepared memory: it pulled the linked repo, cloned the user's private repo, or created local starter memory. Its one-line "ShakAITeam memory: …" note is in context.
+If `<data>/.needs-remote` exists and `<data>/.remote-declined` doesn't, add ONE extra question to step 2's AskUserQuestion: "Back up team memory to a private GitHub repo <owner>/shakaiteam-memory?" with the options "Yes, create it (Recommended)" / "Not now" / "Never". Yes → run `/shakaiteam:sync setup` after the task. Never → create `.remote-declined`. Don't block the task.
 
 ## Step 1 — Understand (no questions yet)
 1. Read `templates/INDEX.md`; pick the task type. If two fit, pick the one whose deliverable the user named. Nothing fits → `generic`.
