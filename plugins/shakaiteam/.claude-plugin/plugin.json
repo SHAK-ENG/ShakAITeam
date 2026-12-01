@@ -1,6 +1,6 @@
 {
   "name": "shakaiteam",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "A token-efficient AI R&D organisation that learns: asks instead of needing perfect prompts, remembers each brand across sessions (synced to your private repo), studies reference videos into a technique library, reuses its own toolkit, and scores its work so it improves with every job.",
   "author": {
     "name": "ShakAITeam"

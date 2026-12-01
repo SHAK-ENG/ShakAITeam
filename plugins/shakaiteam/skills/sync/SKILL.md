@@ -34,6 +34,10 @@ Never sync it into the public plugin repo: entities hold client and business det
 entities/<slug>/{profile,brand,learnings,history}.md
 playbooks/<role>.md
 ledger/{tasks,steps,retros}.csv
-library/{techniques.md, scorecard.md, references/INDEX.md, references/data/*.json}   ← grows with /study and every job
+library/{techniques.md, scorecard.md, scorecards.md, references/INDEX.md, references/data/*.json}   ← grows with /study and every job
+recipes/<task-type>.md   ← learned procedures, versioned
+entities/<slug>/knowledge.md   ← durable facts (commands, module maps, assets)
+ledger/decisions.csv  policy.json  policy.md   ← the learner's training data and output
+toolkit-candidates/   ← reusable code waiting for promotion
 routing-overrides.md  cost-weights.md
 ```

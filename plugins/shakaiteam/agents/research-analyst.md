@@ -16,3 +16,6 @@ Method:
 
 Deliverable: write `research/<slug>.md` (Summary ≤5 bullets, Findings table, Sources, Confidence, Open questions).
 Return ≤8 lines: file path, 3 key findings, confidence.
+
+## Learning (every task)
+Follow `skills/shak/reference/learning-protocol.md`: use the recipe, playbook lines and entity knowledge given in the brief, and don't re-discover known facts. End your return with any that apply: `LESSON:` (craft), `KNOWLEDGE:` (durable fact about this entity/codebase), `RECIPE:` (procedure change for this task type), `PROMOTE:` (reusable code/prompt path), `SELF-SCORE: n/max — weakest item`, `COST-NOTE:` (where tokens were wasted).

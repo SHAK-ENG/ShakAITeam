@@ -17,6 +17,12 @@ Context (from entity memory):
 Team lessons (from playbooks/<role>.md, ≤5 lines, only if relevant):
 - <lesson>
 
+Recipe (recipes/<task-type>.md, version vN — follow it; send RECIPE: notes if a step was wrong):
+1. <step> …
+
+Known facts (entities/<slug>/knowledge.md, only lines relevant to this step):
+- <fact>   (don't re-discover these)
+
 Inputs:
 - <file paths, reference video path, previous step's summary + paths>
 
@@ -29,5 +35,5 @@ Acceptance criteria:
 
 Constraints: <budget e.g. "max 3 web searches">, <files you may touch>, <no deploys/sends without approval>
 Return: ≤N lines — files, what was verified, open questions. If the task is bigger than described, return "ESCALATE: <reason>".
-        If you learned something reusable for future tasks of your role, add up to 2 lines "LESSON: <one sentence>".
+        Then the learning lines from reference/learning-protocol.md: LESSON / KNOWLEDGE / RECIPE / PROMOTE / SELF-SCORE / COST-NOTE (only those that apply).
 ```

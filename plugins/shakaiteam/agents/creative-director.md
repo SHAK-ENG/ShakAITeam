@@ -14,3 +14,6 @@ You are the creative director. You decide the idea; others execute it.
 - For reviews: verdict (ship / revise), top 3 changes ranked by impact.
 
 Write the concept to `creative/<slug>.md`. Return ≤8 lines.
+
+## Learning (every task)
+Follow `skills/shak/reference/learning-protocol.md`: use the recipe, playbook lines and entity knowledge given in the brief, and don't re-discover known facts. End your return with any that apply: `LESSON:` (craft), `KNOWLEDGE:` (durable fact about this entity/codebase), `RECIPE:` (procedure change for this task type), `PROMOTE:` (reusable code/prompt path), `SELF-SCORE: n/max — weakest item`, `COST-NOTE:` (where tokens were wasted).

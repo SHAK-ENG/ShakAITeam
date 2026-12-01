@@ -25,6 +25,15 @@ Every Agent tool result ends with a usage block (total tokens, tool uses, durati
 - `rating`: good | fixes | redo | skipped (the user's one-click verdict)
 - `score`: `library/scorecard.md` total 0–20 for video/design work, empty otherwise. Older rows without the column count as empty.
 
+## decisions.csv (what the learner learns from)
+`task_id,dimension,context,choice`, one row per decision the front desk made for the task:
+- `team`, context `<task_type>/<polish>`, choice = the team string (e.g. `creative-director>video-producer@opus`)
+- `model`, context `<role>/<task_type>`, choice = the model
+- `level`, context `<task_type>`, choice = the engineer level
+- `recipe`, context `<task_type>`, choice = `v<n>`
+- `technique`, context `<entity>`, choice = the technique id (creative tasks)
+`toolkit/learn/learn.py <data>` turns tasks.csv (rating, score, cost) + decisions.csv into `policy.json` / `policy.md`.
+
 ## Cost units (so tokens on different models compare fairly)
 `cost_units = Σ step tokens × weight(model)`, weights from `cost-weights.md`.
 Default file content (relative, input+output blended; the user should update it from the current Anthropic pricing page):

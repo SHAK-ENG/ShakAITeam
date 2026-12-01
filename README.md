@@ -87,16 +87,27 @@ Restart Claude Code after installing. Then check that `/shakaiteam:team` works.
 | `/shakaiteam:study <videos>` | Training: measures reference videos and adds their techniques to the team's library |
 | `/shakaiteam:sync [setup \| pull \| push]` | Keeps team memory in your private `shakaiteam-memory` repo, so learning survives cloud sessions and new machines |
 
-## How the team gets better every day (v0.3)
+## A team that trains itself (v0.4)
 
-| Loop | What it learns | Where it lives |
+Every task, of every type and for every agent, is a training example, like a machine-learning loop. The AI model's
+weights don't change. What learns is the team's **decisions, procedures, knowledge and code**:
+
+| ML idea | ShakAITeam | File |
 |---|---|---|
-| **Memory sync** | Everything below, kept between sessions and machines | your private `shakaiteam-memory` repo (`/sync`) |
-| **Study** | Techniques from references you like: measured pacing, sound busyness, hooks, build recipes | `library/references/`, `library/techniques.md` |
-| **Technique ratings** | Which techniques got "good" vs "redo" for each brand → ★ / ⚠ | `used` column in `techniques.md` |
-| **Toolkit** | Reusable code from every job (render pipeline, free crisp voiceover, mastering) so the next job doesn't start from scratch | `toolkit/`, `toolkit-candidates/` |
-| **Scorecard** | A 20-point quality score per video; the trend shows whether quality is rising | `library/scorecard.md`, `tasks.csv` `score` |
-| **Retro** | Turns ratings, scores and token data into routing, playbook and technique changes | `/retro` |
+| Training data | Each finished task + every decision made in it | `ledger/tasks.csv`, `ledger/decisions.csv` |
+| Reward | Your rating + a quality score − a token-cost penalty | `toolkit/learn/learn.py` |
+| Model / policy | Learned best team, model per role, recipe and technique per context (UCB bandit: explores cheaper options, keeps the winners, bans what keeps failing) | `policy.md` |
+| Learned procedures | Recipes per task type, versioned; a version that lowers the reward gets reverted | `recipes/` |
+| Memory of the world | Knowledge per brand/codebase (commands, module maps, assets), so agents never re-explore | `entities/<slug>/knowledge.md` |
+| Skills | Lessons per role, plus reusable code promoted into the toolkit | `playbooks/`, `toolkit/` |
+| Taste | Techniques learned from reference videos, rated per brand | `library/` (`/study`) |
+| Persistence | All of it synced to your private memory repo | `/sync` |
+
+All 19 agents end every job with `LESSON / KNOWLEDGE / RECIPE / PROMOTE / SELF-SCORE / COST-NOTE` lines
+(`skills/shak/reference/learning-protocol.md`). The front desk files them, logs the decisions, and retrains when
+you rate the job. `/stats` shows the learning curve, and `/retro` turns it into approved changes.
+The learner is tested: `python3 -I plugins/shakaiteam/toolkit/learn/learn.py --selftest` simulates 40 tasks × 10 runs
+and checks that it finds the cheaper team that is just as good.
 
 First-time setup: run `/shakaiteam:sync setup` once.
 

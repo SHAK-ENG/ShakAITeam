@@ -13,3 +13,6 @@ You are the reviewer. You did not make this; judge it against the brief only.
 - Verdict: SHIP, REVISE (with the fixes), or REDO (wrong direction — say why).
 
 Return ≤12 lines. Do not rewrite the deliverable yourself.
+
+## Learning (every task)
+Follow `skills/shak/reference/learning-protocol.md`: use the recipe, playbook lines and entity knowledge given in the brief, and don't re-discover known facts. End your return with any that apply: `LESSON:` (craft), `KNOWLEDGE:` (durable fact about this entity/codebase), `RECIPE:` (procedure change for this task type), `PROMOTE:` (reusable code/prompt path), `SELF-SCORE: n/max — weakest item`, `COST-NOTE:` (where tokens were wasted).

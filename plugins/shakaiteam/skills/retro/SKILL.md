@@ -8,6 +8,9 @@ argument-hint: "[last N tasks, default 10]"
 
 Run `/shakaiteam:sync` pull first. Inputs (team data folder `<user home>/.claude/shakaiteam/`): `ledger/tasks.csv`, `ledger/steps.csv`, `playbooks/*.md`, `routing-overrides.md`, `library/techniques.md`, `toolkit-candidates/`. Rules for the data: `../shak/reference/ledger-format.md`. Fewer than 5 tracked tasks → say so and stop.
 
+## 0. Retrain
+Run `python3 -I <plugin>/toolkit/learn/learn.py <data folder>` and read `policy.md`. Its learning curve and recommendations are the first evidence for every proposal below. When a recipe version's reward is lower than the previous version's (≥2 episodes each), propose reverting that recipe step.
+
 ## 1. Find patterns (last N tasks; compare with the N before them when available)
 Look for these, and only report what the data shows:
 | Pattern in the data | Proposed change |
