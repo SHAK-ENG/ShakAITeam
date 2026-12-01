@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "ShakAITeam — a token-efficient AI R&D organisation for Claude Code.",
-    "version": "0.4.1"
+    "version": "0.5.0"
   },
   "plugins": [
     {
       "name": "shakaiteam",
       "source": "./plugins/shakaiteam",
       "description": "Prompt-free task intake, per-entity memory synced to your private repo, a reference-video technique library, a reusable toolkit and quality scorecards — a levelled R&D team that learns with every job.",
-      "version": "0.4.1",
+      "version": "0.5.0",
       "category": "productivity",
       "keywords": ["agents", "token-efficiency", "orchestration", "memory", "team"]
     }

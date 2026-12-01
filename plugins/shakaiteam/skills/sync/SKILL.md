@@ -12,7 +12,14 @@ starts empty, so everything learned would be lost. Sync makes that folder a clon
 Memory repo: the default is `<github login>/shakaiteam-memory`. You can override it with the first line of `<user home>/.claude/shakaiteam-memory-repo`.
 Never sync it into the public plugin repo: entities hold client and business details.
 
-## setup (once)
+## Automatic (no command needed)
+The plugin ships hooks: **SessionStart** (`hooks/memory_start.sh`) pulls or clones memory, or creates local starter memory for a new user. **SessionEnd** (`hooks/memory_end.sh`) commits and pushes, and skips the push if the changes contain anything that looks like a secret.
+- New users get local memory immediately. On their first `/shak` they get one click to create the private repo.
+- Fully automatic, no question: set `SHAKAITEAM_AUTO_CREATE=1` in the environment (e.g. `~/.claude/settings.json` → `env`). The private repo is then created on the first session.
+- Use a different or shared repo: `SHAKAITEAM_MEMORY_REPO=owner/name`, or the one-line file `~/.claude/shakaiteam-memory-repo`.
+- Needs the `gh` CLI signed in for GitHub backup; without it, memory still works locally.
+
+## setup (once, manual)
 1. `gh api user --jq .login` to get the login. Then check whether the repo exists: `gh api repos/<login>/shakaiteam-memory`.
 2. If it's missing, ask the user (AskUserQuestion) before creating it: "Create private repo <login>/shakaiteam-memory for team memory?" If they approve, create it: `gh api user/repos -f name=shakaiteam-memory -F private=true`.
 3. If the local data folder already has content and isn't a git repo: `git init`, commit everything, add the remote, push. Otherwise clone the repo into the data folder.

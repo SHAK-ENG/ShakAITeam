@@ -110,7 +110,7 @@ you rate the job. `/stats` shows the learning curve, and `/retro` turns it into 
 The learner is tested: `python3 -I plugins/shakaiteam/toolkit/learn/learn.py --selftest` simulates 40 tasks × 10 runs
 and checks that it finds the cheaper team that is just as good.
 
-First-time setup: run `/shakaiteam:sync setup` once.
+**Memory sets itself up.** Install the plugin and the first session creates your team memory automatically. On your first `/shakaiteam:shak`, one click creates your own private `shakaiteam-memory` repo on GitHub. After that, every session start pulls it and every session end backs it up. For zero clicks, set `SHAKAITEAM_AUTO_CREATE=1`. Each user gets their own private memory; nobody else's data is ever shared.
 
 ## Token tracker and a team that learns
 
