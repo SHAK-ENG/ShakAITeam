@@ -24,5 +24,8 @@ Acceptance criteria (base):
 4. Brand colors/fonts used; nothing from the "don't" list.
 5. Clear CTA in the last 3–5 s.
 6. If a reference was given: structure is learned (pacing, hook type, CTA timing), content is original.
+7. Scorecard (`library/scorecard.md`) total meets the polish pass bar; the score is reported.
+8. One main device + ≤2 supporting techniques from `library/techniques.md`, named in the storyboard.
+9. Voiceover crisp and on-beat; sound cue on every visual beat (unless the style is editorial/minimal).
 
 Ask first (if unknown): platform & aspect, length, style, voiceover/language.

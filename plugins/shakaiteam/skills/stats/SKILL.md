@@ -15,7 +15,7 @@ Report (≤25 lines, tables, no prose padding):
 1. **Totals** — tasks, agent tokens, cost units, baseline units, overall saved % (routing).
 2. **Per task type** — count, avg agent tokens, avg cost units, avg saved %, and the trend: average of the first half vs the second half of that type's tasks (↓ = the team got more efficient). Mark types with fewer than 4 tasks as "too few to trend".
 3. **Per role** — total tokens and share of the total, escalation count, revision count. Top 3 most expensive roles first.
-4. **Quality** — rating mix (good / fixes / redo) per task type. Cheap but redone is not a saving: flag any type with >25% fixes/redo.
+4. **Quality** — rating mix (good / fixes / redo) and average scorecard score per task type, first half vs second half (↑ = the team is getting better). Cheap but redone is not a saving: flag any type with >25% fixes/redo.
 5. **One recommendation** — the single change most likely to cut cost without hurting quality, and "run `/shakaiteam:retro` to apply it".
 
 Always add this line under the totals: "Saved % counts routing only (cheaper models per step). Savings from fewer questions and remembered context show in the falling token trend."

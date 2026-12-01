@@ -1,0 +1,22 @@
+{
+ "file": "eb081341-Ad.mp4",
+ "duration_s": 8.57,
+ "size": "720x1280",
+ "fps": 30.0,
+ "cuts": 0,
+ "cuts_per_sec": 0.0,
+ "avg_shot_s": 8.57,
+ "palette": [
+  "#D3DBCF",
+  "#DAE2D5",
+  "#E0E8DC",
+  "#92504D",
+  "#B3938B",
+  "#A5746F"
+ ],
+ "audio": {
+  "bpm_est": 103.4,
+  "onsets_per_sec": 1.17,
+  "lufs": -18.3
+ }
+}

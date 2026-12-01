@@ -1,0 +1,22 @@
+{
+ "file": "b577e0fd-2c846cdddc5b4154bbf728b12181453d.mp4",
+ "duration_s": 35.2,
+ "size": "720x1280",
+ "fps": 30.0,
+ "cuts": 3,
+ "cuts_per_sec": 0.09,
+ "avg_shot_s": 8.8,
+ "palette": [
+  "#0D0B0C",
+  "#E9E7E8",
+  "#383738",
+  "#504E4F",
+  "#6E6C6D",
+  "#908E8F"
+ ],
+ "audio": {
+  "bpm_est": 120.0,
+  "onsets_per_sec": 0.99,
+  "lufs": -13.7
+ }
+}

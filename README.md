@@ -84,6 +84,21 @@ Restart Claude Code after installing. Then check that `/shakaiteam:team` works.
 | `/shakaiteam:team` | Show the org chart |
 | `/shakaiteam:stats [last N \| task-type \| entity]` | Token tracker: tokens per task, cost units, savings, trends |
 | `/shakaiteam:retro [last N]` | Team retrospective: learns from ratings and the ledger, proposes tuning, applies what you approve |
+| `/shakaiteam:study <videos>` | Training: measures reference videos and adds their techniques to the team's library |
+| `/shakaiteam:sync [setup \| pull \| push]` | Keeps team memory in your private `shakaiteam-memory` repo, so learning survives cloud sessions and new machines |
+
+## How the team gets better every day (v0.3)
+
+| Loop | What it learns | Where it lives |
+|---|---|---|
+| **Memory sync** | Everything below, kept between sessions and machines | your private `shakaiteam-memory` repo (`/sync`) |
+| **Study** | Techniques from references you like: measured pacing, sound busyness, hooks, build recipes | `library/references/`, `library/techniques.md` |
+| **Technique ratings** | Which techniques got "good" vs "redo" for each brand → ★ / ⚠ | `used` column in `techniques.md` |
+| **Toolkit** | Reusable code from every job (render pipeline, free crisp voiceover, mastering) so the next job doesn't start from scratch | `toolkit/`, `toolkit-candidates/` |
+| **Scorecard** | A 20-point quality score per video; the trend shows whether quality is rising | `library/scorecard.md`, `tasks.csv` `score` |
+| **Retro** | Turns ratings, scores and token data into routing, playbook and technique changes | `/retro` |
+
+First-time setup: run `/shakaiteam:sync setup` once.
 
 ## Token tracker and a team that learns
 

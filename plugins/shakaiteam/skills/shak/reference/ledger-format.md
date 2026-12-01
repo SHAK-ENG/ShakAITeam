@@ -20,9 +20,10 @@ Every Agent tool result ends with a usage block (total tokens, tool uses, durati
 - `task_id`: `YYYYMMDD-HHMM-<task-type>`
 
 ## tasks.csv
-`task_id,date,entity,task_type,complexity,polish,team,questions_asked,agent_tokens,cost_units,baseline_units,saved_pct,revisions,escalations,rating`
+`task_id,date,entity,task_type,complexity,polish,team,questions_asked,agent_tokens,cost_units,baseline_units,saved_pct,revisions,escalations,rating,score`
 - `team`: roles joined by `>`, e.g. `creative-director>video-producer>reviewer`
 - `rating`: good | fixes | redo | skipped (the user's one-click verdict)
+- `score`: `library/scorecard.md` total 0–20 for video/design work, empty otherwise. Older rows without the column count as empty.
 
 ## Cost units (so tokens on different models compare fairly)
 `cost_units = Σ step tokens × weight(model)`, weights from `cost-weights.md`.

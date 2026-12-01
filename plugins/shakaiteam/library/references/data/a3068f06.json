@@ -1,0 +1,22 @@
+{
+ "file": "a3068f06-wanna_see_what_Holo_could_create_for_your_brandtag_your_brand_in_the_comments._we_ll_show_you_.mp4",
+ "duration_s": 44.63,
+ "size": "1276x718",
+ "fps": 30.0,
+ "cuts": 5,
+ "cuts_per_sec": 0.11,
+ "avg_shot_s": 7.44,
+ "palette": [
+  "#000000",
+  "#F9F9F9",
+  "#D0D0D2",
+  "#AEAEAF",
+  "#908F91",
+  "#F4578F"
+ ],
+ "audio": {
+  "bpm_est": 77.9,
+  "onsets_per_sec": 1.43,
+  "lufs": -14.4
+ }
+}
