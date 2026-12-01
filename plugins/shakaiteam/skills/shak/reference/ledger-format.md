@@ -22,7 +22,8 @@ Every Agent tool result ends with a usage block (total tokens, tool uses, durati
 ## tasks.csv
 `task_id,date,entity,task_type,complexity,polish,team,questions_asked,agent_tokens,cost_units,baseline_units,saved_pct,revisions,escalations,rating,score`
 - `team`: roles joined by `>`, e.g. `creative-director>video-producer>reviewer`
-- `rating`: good | fixes | redo | skipped (the user's one-click verdict)
+- `rating`: 1–5 from the feedback form (`/shakaiteam:rate`), or `pending` / `skipped`. Older word ratings map as good=4, fixes=3, redo=1.
+- `ledger/feedback.csv`: `task_id,date,overall,aspects,comment`: the full form answers (aspects as `name:score;…`).
 - `score`: `library/scorecard.md` total 0–20 for video/design work, empty otherwise. Older rows without the column count as empty.
 
 ## decisions.csv (what the learner learns from)

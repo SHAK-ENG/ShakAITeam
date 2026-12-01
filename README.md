@@ -84,6 +84,7 @@ Restart Claude Code after installing. Then check that `/shakaiteam:team` works.
 | `/shakaiteam:team` | Show the org chart |
 | `/shakaiteam:stats [last N \| task-type \| entity]` | Token tracker: tokens per task, cost units, savings, trends |
 | `/shakaiteam:retro [last N]` | Team retrospective: learns from ratings and the ledger, proposes tuning, applies what you approve |
+| `/shakaiteam:rate [task-id] [1-5]` | Numeric feedback form (1–5 overall, aspects, comment). Rating never starts rework; a separate "What next?" question does. You can also just type `rate 4` |
 | `/shakaiteam:study <videos>` | Training: measures reference videos and adds their techniques to the team's library |
 | `/shakaiteam:sync [setup \| pull \| push]` | Keeps team memory in your private `shakaiteam-memory` repo, so learning survives cloud sessions and new machines |
 
@@ -95,7 +96,7 @@ weights don't change. What learns is the team's **decisions, procedures, knowled
 | ML idea | ShakAITeam | File |
 |---|---|---|
 | Training data | Each finished task + every decision made in it | `ledger/tasks.csv`, `ledger/decisions.csv` |
-| Reward | Your rating + a quality score − a token-cost penalty | `toolkit/learn/learn.py` |
+| Reward | Your 1–5 rating from the feedback form + a quality score − a token-cost penalty | `toolkit/learn/learn.py` |
 | Model / policy | Learned best team, model per role, recipe and technique per context (UCB bandit: explores cheaper options, keeps the winners, bans what keeps failing) | `policy.md` |
 | Learned procedures | Recipes per task type, versioned; a version that lowers the reward gets reverted | `recipes/` |
 | Memory of the world | Knowledge per brand/codebase (commands, module maps, assets), so agents never re-explore | `entities/<slug>/knowledge.md` |

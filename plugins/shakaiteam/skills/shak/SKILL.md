@@ -56,7 +56,7 @@ Read `routing-overrides.md` and `policy.md` from the team data folder if they ex
 
 ## Step 6 — Report to the user
 ≤12 lines: what was made (file paths), who did what (role + model + tokens), what was verified, what is open, and one cost line: `Agent tokens: N · cost units: C vs baseline B (saved X% by routing)` per `reference/ledger-format.md`.
-Then ask ONE AskUserQuestion: "How did this turn out?" — Good / Needs fixes / Redo / Skip. This rating is what the team learns from.
+Then run the feedback form from `../rate/SKILL.md`: a numeric 1–5 overall rating, aspects and a comment, followed by a SEPARATE "What next?" question (Done / Small tweaks / Rework / Later). The rating is what the team learns from; only the "What next?" answer starts new work.
 
 ## Step 7 — Remember (always, even for small tasks)
 In the entity folder (if new, copy the starter files from `../entity/template/` next to this skill's folder, fill what you know, and add a line to `INDEX.md`):
@@ -71,7 +71,7 @@ In the entity folder (if new, copy the starter files from `../entity/template/` 
 - Save the polish level and answers that are likely to repeat as `defaults` for this task type in `profile.md`, so next time step 2 can be skipped.
 - If `history.md` exceeds 40 lines, compress the oldest 30 into 5 summary lines.
 - Ledger: append one row per step to `ledger/steps.csv` and one row to `ledger/tasks.csv` (with the user's rating), exactly as `reference/ledger-format.md` defines.
-- Lessons: file each kept `LESSON:` line into `playbooks/<role>.md` or the entity's `learnings.md` per `reference/ledger-format.md`. A "Needs fixes"/"Redo" rating → also add one lesson stating what went wrong, to the role that produced the deliverable.
+- Lessons: file each kept `LESSON:` line into `playbooks/<role>.md` or the entity's `learnings.md` per `reference/ledger-format.md`. A rating of ≤3 rating → also add one lesson stating what went wrong, to the role that produced the deliverable.
 - Every 10th row in `tasks.csv`, add one line to the report: "Run `/shakaiteam:retro` to tune the team from the last 10 tasks."
 - **Craft learning** (creative/video tasks): in the data folder's `library/techniques.md`, add `<task-id> (<rating>)` to the `used` column of each technique the job used. If the job invented a new technique, add it as a new row with "(ours)" in the refs column. When the user later rates the job, replace `pending` with the rating.
 - **Toolkit promotion**: for each `PROMOTE:` line, copy the file into the data folder's `toolkit-candidates/` with a one-line usage header, and list it in the report. The user (or `/shakaiteam:retro`) moves proven pieces into the plugin's `toolkit/`.

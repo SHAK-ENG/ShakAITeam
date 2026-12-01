@@ -11,6 +11,8 @@ Run `/shakaiteam:sync` pull first. Inputs (team data folder `<user home>/.claude
 ## 0. Retrain
 Run `python3 -I <plugin>/toolkit/learn/learn.py <data folder>` and read `policy.md`. Its learning curve and recommendations are the first evidence for every proposal below. When a recipe version's reward is lower than the previous version's (≥2 episodes each), propose reverting that recipe step.
 
+Use `ledger/feedback.csv` aspects to name WHAT was weak (e.g. sound rated low 3 times → a playbook rule for the video-producer).
+
 ## 1. Find patterns (last N tasks; compare with the N before them when available)
 Look for these, and only report what the data shows:
 | Pattern in the data | Proposed change |
@@ -18,12 +20,12 @@ Look for these, and only report what the data shows:
 | A role at a level escalates ≥2 times for a task type | Start that task type one level higher |
 | Reviewer says SHIP first time ≥80% for a task type, ratings mostly good | Downgrade the reviewer's model, or drop review at Balanced for that type |
 | A step's tokens are far above the type's median (≥2×) more than once | Tighten that role's brief budget for the type (e.g. "max 3 files read", "max 2 searches") |
-| Ratings "fixes/redo" ≥25% for a task type | Upgrade the making step's model or level, or add a required question to the template |
+| Ratings ≤3 for ≥25% of a task type | Upgrade the making step's model or level, or add a required question to the template |
 | The same answer is given to a question ≥3 times for an entity | Save it as that entity's default so the question is skipped |
 | Two playbook lessons conflict or repeat | Merge them |
-| A cheaper team got "good" ratings as often as the recommended one | Make the cheaper team the recommendation |
-| A technique in `library/techniques.md` has ≥2 "good" in its `used` column | Mark it ★ (recommended first) |
-| A technique has ≥2 "fixes/redo" | Mark it ⚠, write in its row what went wrong, and stop recommending it for that entity |
+| A cheaper team averaged within 0.3 of the recommended one's rating | Make the cheaper team the recommendation |
+| A technique in `library/techniques.md` has ≥2 ratings of 4–5 in its `used` column | Mark it ★ (recommended first) |
+| A technique has ≥2 ratings ≤2 | Mark it ⚠, write in its row what went wrong, and stop recommending it for that entity |
 | Average scorecard score for a task type is flat or falling over 5+ tasks | Name the weakest scorecard item and add a playbook rule targeting it |
 | A file in `toolkit-candidates/` was used in 2+ jobs | Promote it into the plugin `toolkit/` (open a PR) and add a README row |
 
