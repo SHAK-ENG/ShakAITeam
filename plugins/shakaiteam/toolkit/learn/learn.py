@@ -3,13 +3,14 @@
 
 Every finished task is one training episode. Reward = quality − cost penalty:
     quality = 0.6·rating_value + 0.4·(score/20 if scored else rating_value)
-              rating_value: good=1.0, fixes=0.5, redo=0.0, skipped/pending → episode not used yet
+              rating_value: numeric 1–5 from the feedback form → (n−1)/4  (old words: good=4, fixes=3, redo=1);
+              pending/skipped → episode not used yet
     cost    = cost_units / median cost_units of that task type   (1.0 = typical)
     reward  = quality − LAMBDA·log2(cost)   (cheaper than typical earns a bonus, pricier a penalty; LAMBDA 0.15)
 Each decision made in a task (ledger/decisions.csv: task_id,dimension,context,choice) gets that task's reward.
 Value per (dimension, context, choice) = running mean, switching to an exponential moving average (ALPHA) after 1/ALPHA tries, so old results fade.
 Recommendation = argmax UCB: value + C·sqrt(ln N / n). Arms tried < MIN_TRIES get explored first, unless at least half of
-their (2+) episodes were rated "redo" (then they're banned for that context). This keeps exploring cheaper options while
+their (2+) episodes were rated ≤2 / 5 (then they're banned for that context). This keeps exploring cheaper options while
 exploiting what has worked.
 
 Dimensions written by /shak:  team (context = task_type/polish), model (context = role/task_type),
@@ -22,7 +23,16 @@ import csv, json, math, os, sys, statistics
 from collections import defaultdict
 
 ALPHA, C, MIN_TRIES, LAMBDA = 0.35, 0.25, 2, 0.15
-RATING = {'good': 1.0, 'fixes': 0.5, 'redo': 0.0}
+WORDS = {'good': 4, 'fixes': 3, 'redo': 1}
+
+def rating_value(raw):
+    """1–5 (int/float/'4/5') or legacy word → 0..1, or None if unrated."""
+    s = (raw or '').strip().lower().split('/')[0]
+    if s in WORDS: n = WORDS[s]
+    else:
+        try: n = float(s)
+        except ValueError: return None
+    return None if not 1 <= n <= 5 else (n - 1) / 4
 
 def read_csv(p):
     if not os.path.exists(p): return []
@@ -36,14 +46,14 @@ def rewards(tasks):
     med = {k: (statistics.median(v) or 1) for k, v in med.items() if v}
     out = {}
     for t in tasks:
-        r = RATING.get((t.get('rating') or '').strip().lower())
+        r = rating_value(t.get('rating'))
         if r is None: continue
         try: score = float(t.get('score') or '')
         except ValueError: score = None
         q = 0.6*r + 0.4*(score/20 if score is not None else r)
         try: cost = float(t.get('cost_units') or 0) / med.get(t['task_type'], 1)
         except (ValueError, ZeroDivisionError): cost = 1
-        out[t['task_id']] = {'reward': round(q - LAMBDA*math.log2(max(cost, 0.05)), 4), 'rating': t['rating'].strip().lower(),
+        out[t['task_id']] = {'reward': round(q - LAMBDA*math.log2(max(cost, 0.05)), 4), 'low': r <= 0.25,
                              'date': t.get('date', ''), 'type': t['task_type'], 'quality': round(q, 3), 'cost_x': round(cost, 2)}
     return out
 
@@ -58,7 +68,7 @@ def learn(data_dir):
         e = R[d['task_id']]; a = arms[(d['dimension'], d['context'], d['choice'])]
         a['n'] += 1; step = max(1/a['n'], ALPHA)
         a['value'] = e['reward'] if a['value'] is None else (1-step)*a['value'] + step*e['reward']
-        a['redo'] += e['rating'] == 'redo'; a['last'] = e['date']
+        a['redo'] += e['low']; a['last'] = e['date']
     ctx = defaultdict(list)
     for (dim, c, ch), a in arms.items(): ctx[(dim, c)].append((ch, a))
     policy = {}
@@ -106,7 +116,7 @@ def sim(seed):
         pol = learn(d) if i >= 3 else None
         ch = (pol['policy'].get('team', {}).get('bug-fix/balanced', {}) or {}).get('recommend') if pol else ['cheap','standard','strong'][i]
         ch = ch or 'standard'
-        good = random.random() < true_q[ch]; rating = 'good' if good else random.choice(['fixes', 'redo'])
+        good = random.random() < true_q[ch]; rating = random.choice(['4', '5']) if good else random.choice(['1', '2', '3'])
         T.append([f't{i}', '2026-12-01', 'x', 'bug-fix', 'C2', 'balanced', ch, 0, 0, cost[ch], 0, 0, 0, 0, rating, ''])
         D.append([f't{i}', 'team', 'bug-fix/balanced', ch])
         for f, rows in (('tasks', T), ('decisions', D)):

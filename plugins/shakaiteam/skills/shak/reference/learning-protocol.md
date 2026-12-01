@@ -7,7 +7,7 @@ knowledge and code**, not the AI model's weights:
 |---|---|---|
 | Training example | One finished task (episode) | `ledger/tasks.csv`, `ledger/steps.csv` |
 | Actions taken | Decisions: team, model per role, level, recipe version, techniques | `ledger/decisions.csv` |
-| Reward / loss | Rating (good / fixes / redo) + scorecard score − token-cost penalty | computed by `toolkit/learn/learn.py` |
+| Reward / loss | Numeric rating 1–5 (feedback form) + scorecard score − token-cost penalty | computed by `toolkit/learn/learn.py` |
 | Model / policy | What /shak recommends next time (best team, model, recipe, technique) | `policy.json`, `policy.md` |
 | Exploration vs exploitation | UCB bandit: tries promising cheaper options, then keeps the winners | `learn.py` |
 | Learned procedures | Recipes: the step-by-step way that worked for a task type | `recipes/<task-type>.md` |
