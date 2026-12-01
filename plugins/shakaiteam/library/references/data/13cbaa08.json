@@ -1,0 +1,22 @@
+{
+ "file": "13cbaa08-Ad-Idea.mp4",
+ "duration_s": 9.66,
+ "size": "720x1280",
+ "fps": 30.0,
+ "cuts": 4,
+ "cuts_per_sec": 0.41,
+ "avg_shot_s": 1.93,
+ "palette": [
+  "#E6E2E7",
+  "#E3DDE2",
+  "#D4D3D5",
+  "#E3D7DA",
+  "#0D0C0B",
+  "#B1CCD3"
+ ],
+ "audio": {
+  "bpm_est": 95.2,
+  "onsets_per_sec": 0.31,
+  "lufs": -14.0
+ }
+}

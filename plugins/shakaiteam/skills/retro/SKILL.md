@@ -6,7 +6,10 @@ argument-hint: "[last N tasks, default 10]"
 
 # ShakAITeam retro — the team learns from its own work
 
-Inputs (team data folder `<user home>/.claude/shakaiteam/`): `ledger/tasks.csv`, `ledger/steps.csv`, `playbooks/*.md`, `routing-overrides.md`. Rules for the data: `../shak/reference/ledger-format.md`. Fewer than 5 tracked tasks → say so and stop.
+Run `/shakaiteam:sync` pull first. Inputs (team data folder `<user home>/.claude/shakaiteam/`): `ledger/tasks.csv`, `ledger/steps.csv`, `playbooks/*.md`, `routing-overrides.md`, `library/techniques.md`, `toolkit-candidates/`. Rules for the data: `../shak/reference/ledger-format.md`. Fewer than 5 tracked tasks → say so and stop.
+
+## 0. Retrain
+Run `python3 -I <plugin>/toolkit/learn/learn.py <data folder>` and read `policy.md`. Its learning curve and recommendations are the first evidence for every proposal below. When a recipe version's reward is lower than the previous version's (≥2 episodes each), propose reverting that recipe step.
 
 ## 1. Find patterns (last N tasks; compare with the N before them when available)
 Look for these, and only report what the data shows:
@@ -19,6 +22,10 @@ Look for these, and only report what the data shows:
 | The same answer is given to a question ≥3 times for an entity | Save it as that entity's default so the question is skipped |
 | Two playbook lessons conflict or repeat | Merge them |
 | A cheaper team got "good" ratings as often as the recommended one | Make the cheaper team the recommendation |
+| A technique in `library/techniques.md` has ≥2 "good" in its `used` column | Mark it ★ (recommended first) |
+| A technique has ≥2 "fixes/redo" | Mark it ⚠, write in its row what went wrong, and stop recommending it for that entity |
+| Average scorecard score for a task type is flat or falling over 5+ tasks | Name the weakest scorecard item and add a playbook rule targeting it |
+| A file in `toolkit-candidates/` was used in 2+ jobs | Promote it into the plugin `toolkit/` (open a PR) and add a README row |
 
 ## 2. Propose
 Show ≤6 proposed changes, each one line: change · evidence (numbers from the ledger) · expected effect on cost and quality. Ask with AskUserQuestion (multiSelect) which to apply.
@@ -30,4 +37,5 @@ Show ≤6 proposed changes, each one line: change · evidence (numbers from the 
 - Append one line to `ledger/retros.csv`: `date,tasks_reviewed,changes_applied,avg_cost_units_before`.
 
 ## 4. Close the loop
+After applying changes, run `/shakaiteam:sync` push.
 At the next retro, compare avg cost units and rating mix since each applied change. A change that made quality worse → propose reverting it. Report that comparison first.

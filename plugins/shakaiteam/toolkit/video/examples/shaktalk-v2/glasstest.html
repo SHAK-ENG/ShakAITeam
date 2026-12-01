@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;width:1080px;height:1920px;background:#060A12;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const B=await (await fetch('bubble.json')).json();
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+r.setSize(1080,1920);r.toneMapping=THREE.ACESFilmicToneMapping;document.body.appendChild(r.domElement);
+const sc=new THREE.Scene();sc.background=new THREE.Color('#060A12');
+const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(r),0.04).texture;
+const cam=new THREE.PerspectiveCamera(40,1080/1920,0.01,100);cam.position.set(0,0,4.2);
+const sh=new THREE.Shape(B.pts.map(([x,y])=>new THREE.Vector2(x*2,-y*2)));
+const g=new THREE.ExtrudeGeometry(sh,{depth:0.35,bevelEnabled:true,bevelThickness:0.08,bevelSize:0.08,bevelSegments:6,curveSegments:4});g.center();
+const mat=new THREE.MeshPhysicalMaterial({transmission:1,thickness:0.6,roughness:0.08,ior:1.45,attenuationColor:'#2FE0A4',attenuationDistance:2.5,clearcoat:1,specularIntensity:1});
+const m=new THREE.Mesh(g,mat);m.rotation.y=-0.3;sc.add(m);
+// text behind
+const c=document.createElement('canvas');c.width=1024;c.height=256;const x=c.getContext('2d');x.fillStyle='#F3EEE6';x.font='800 160px sans-serif';x.fillText('Teams',100,190);
+const tp=new THREE.Mesh(new THREE.PlaneGeometry(4,1),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true}));tp.position.z=-1;sc.add(tp);
+const l=new THREE.PointLight('#4C8DFF',30);l.position.set(-2,2,2);sc.add(l);
+window.render=(t)=>{m.rotation.y=-0.4+t*0.3;r.render(sc,cam);};
+window.ready=true;
+</script></body></html>

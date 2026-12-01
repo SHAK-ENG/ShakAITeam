@@ -1,0 +1,22 @@
+{
+ "file": "d0fdb511-Video-82205.mp4",
+ "duration_s": 9.1,
+ "size": "720x1280",
+ "fps": 30.0,
+ "cuts": 4,
+ "cuts_per_sec": 0.44,
+ "avg_shot_s": 1.82,
+ "palette": [
+  "#F5F5F5",
+  "#4D524D",
+  "#4A8DAF",
+  "#31464E",
+  "#131612",
+  "#B0B0AC"
+ ],
+ "audio": {
+  "bpm_est": 113.2,
+  "onsets_per_sec": 1.21,
+  "lufs": -15.5
+ }
+}

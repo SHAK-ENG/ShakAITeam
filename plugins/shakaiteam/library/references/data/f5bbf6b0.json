@@ -1,0 +1,22 @@
+{
+ "file": "f5bbf6b0-AdIdea.mp4",
+ "duration_s": 12.12,
+ "size": "720x1280",
+ "fps": 30.0,
+ "cuts": 0,
+ "cuts_per_sec": 0.0,
+ "avg_shot_s": 12.12,
+ "palette": [
+  "#6DAC4C",
+  "#538939",
+  "#467630",
+  "#629C44",
+  "#5C9540",
+  "#3C692A"
+ ],
+ "audio": {
+  "bpm_est": 81.1,
+  "onsets_per_sec": 1.73,
+  "lufs": -16.4
+ }
+}
