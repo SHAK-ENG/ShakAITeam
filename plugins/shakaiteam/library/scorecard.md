@@ -17,4 +17,4 @@ plots them per task type.
 | 9 | Originality vs reference | copies layout/text | close | technique learned, content ours | side-by-side |
 | 10 | Technical | wrong size/length/audio | minor issue | spec exact | file properties |
 
-Pass bar: ≥14 for Draft, ≥16 for Balanced, ≥18 for Polished. Below the bar → fix before delivery.
+Quality bar: ≥14 for Draft, ≥16 for Balanced, ≥18 for Polished. Below the bar → fix before delivery.

@@ -1,6 +1,6 @@
 ---
 name: retro
-description: "ShakAITeam retrospective — reviews the token ledger, ratings, escalations and lessons from recent tasks, then proposes and (after the user approves) applies tuning to routing, task-template defaults and role playbooks, so the team gets cheaper and better with experience. Use when the user invokes /retro, after every ~10 tasks, or when asked to make the team learn or improve."
+description: "ShakAITeam retrospective — reviews the usage ledger, ratings, escalations and lessons from recent tasks, then proposes and (after the user approves) applies tuning to routing, task-template defaults and role playbooks, so the team gets cheaper and better with experience. Use when the user invokes /retro, after every ~10 tasks, or when asked to make the team learn or improve."
 argument-hint: "[last N tasks, default 10]"
 ---
 
@@ -19,7 +19,7 @@ Look for these, and only report what the data shows:
 |---|---|
 | A role at a level escalates ≥2 times for a task type | Start that task type one level higher |
 | Reviewer says SHIP first time ≥80% for a task type, ratings mostly good | Downgrade the reviewer's model, or drop review at Balanced for that type |
-| A step's tokens are far above the type's median (≥2×) more than once | Tighten that role's brief budget for the type (e.g. "max 3 files read", "max 2 searches") |
+| A step's usage is far above the type's median (≥2×) more than once | Tighten that role's brief budget for the type (e.g. "max 3 files read", "max 2 searches") |
 | Ratings ≤3 for ≥25% of a task type | Upgrade the making step's model or level, or add a required question to the template |
 | The same answer is given to a question ≥3 times for an entity | Save it as that entity's default so the question is skipped |
 | Two playbook lessons conflict or repeat | Merge them |

@@ -1,6 +1,6 @@
 ---
 name: shak
-description: "ShakAITeam front desk. Turns a rough request (\"make an ad for Acme from this video\", \"fix login\", \"plan the launch\") into a complete brief by asking a few click-to-answer questions, loads the remembered context of the main character (brand/product/client/project), lets the user staff the job from a levelled R&D team, routes each step to the right model, and saves what was learned for next time. Use when the user invokes /shak or asks ShakAITeam to handle a task."
+description: "ShakAITeam front desk. Turns a rough request (\"make an ad for Acme from this video\", \"fix checkout\", \"plan the launch\") into a complete brief by asking a few click-to-answer questions, loads the remembered context of the main character (brand/product/client/project), lets the user staff the job from a levelled R&D team, routes each step to the right model, and saves what was learned for next time. Use when the user invokes /shak or asks ShakAITeam to handle a task."
 argument-hint: "<what you want, in your own words>"
 ---
 
@@ -12,14 +12,14 @@ Files next to this SKILL.md (read only what you need, when you need it):
 - `templates/INDEX.md` — task types (one line each). Then read only the ONE matching `templates/<type>.md`.
 - `reference/routing.md` — complexity × polish → staffing and models.
 - `reference/brief-format.md` — the brief you send to agents.
-- `reference/ledger-format.md` — token ledger, cost units, baseline, decisions log, and how lessons are kept.
+- `reference/ledger-format.md` — usage ledger, cost units, baseline, decisions log, and how lessons are kept.
 - `reference/learning-protocol.md` — how every task trains the team (read once per session).
 
 Team notes folder (`<data>` below), only if the user agreed to it in step 0: `<user home>/.claude/shakaiteam/` (all projects) or `./.shakaiteam/` (this project only). It holds plain text files: `entities/`, `ledger/`, `playbooks/`, `recipes/`, `library/`, `policy.md`, `routing-overrides.md`, `cost-weights.md`. Nothing is uploaded anywhere.
 Craft library: `../../library/` (techniques, reference index, scorecards). A copy in `<data>/library/` wins, because it's newer.
 
 ## Step 0 — Notes folder (ask once)
-If `./.shakaiteam/` exists, use it as `<data>`. Otherwise, if `<user home>/.claude/shakaiteam/` exists, use that. If neither exists, add ONE extra question to step 2's AskUserQuestion: "Keep ShakAITeam notes (brand facts, ratings, token counts) in plain text files on this computer?" with the options "Yes, for all my projects" / "Yes, this project only" / "No, don't save anything".
+If `./.shakaiteam/` exists, use it as `<data>`. Otherwise, if `<user home>/.claude/shakaiteam/` exists, use that. If neither exists, add ONE extra question to step 2's AskUserQuestion: "Keep ShakAITeam notes (brand facts, ratings, usage counts) in plain text files on this computer?" with the options "Yes, for all my projects" / "Yes, this project only" / "No, don't save anything".
 Yes → create that folder in step 7. No → skip every file write in step 7 for the rest of the session, and don't ask again in it. Never save anything before the user has agreed.
 
 ## Step 1 — Understand (no questions yet)
@@ -43,20 +43,20 @@ Skip this step entirely if nothing required is unknown and the entity has a save
 Read `routing-overrides.md` and `policy.md` from the notes folder if they exist. Priority: policy "recommend" for this `team` context (learned from ratings) > routing-overrides > `reference/routing.md`. If the policy marks the recommended arm `explore`, say so in its option label (e.g. "Cheaper team (trying it — still testing it)"). Never offer an arm marked `banned`. Using these, propose a team: for each step, the role, its level (for engineers: junior/mid/senior/principal) and model. Ask with AskUserQuestion: option 1 = your recommended team "(Recommended)", option 2 = a cheaper team, option 3 = a stronger team. Show each option's team in its description in ≤1 line, e.g. "creative-director (Opus) → video-producer (Sonnet) → reviewer (Sonnet)". Never dispatch before the user picks.
 
 ## Step 4 — Brief and dispatch
-1. Write the brief per `reference/brief-format.md`. Include only the entity facts this task needs (not whole files), plus ≤5 relevant lines from `playbooks/<role>.md` if it exists. For video and design jobs, also include: the chosen technique ids with their recipe rows, the benchmark band (length, onsets/s), the `library/scorecard.md` pass bar for the chosen polish, and "return `PROMOTE: <path> — <what it does>` for any new reusable piece".
+1. Write the brief per `reference/brief-format.md`. Include only the entity facts this task needs (not whole files), plus ≤5 relevant lines from `playbooks/<role>.md` if it exists. For video and design jobs, also include: the chosen technique ids with their recipe rows, the benchmark band (length, onsets/s), the `library/scorecard.md` quality bar for the chosen polish, and "return `PROMOTE: <path> — <what it does>` for any new reusable piece".
 2. Dispatch with the Agent tool: `subagent_type` = the ShakAITeam agent (e.g. `shakaiteam:engineer-mid` — use the exact id from your available agents list), `model` = the model from routing for the chosen polish level.
-3. Independent steps → dispatch in parallel in one message. Dependent steps → sequentially, passing only the previous step's returned summary and file paths, never its full output.
+3. Independent steps → dispatch in parallel in one message. Dependent steps → sequentially, handing over only the previous step's returned summary and file paths, never its full output.
 4. An agent returns "ESCALATE: ..." → re-dispatch that step one level up (junior→mid→senior→principal) and tell the user in one line.
-5. After every Agent result, note its usage numbers (tokens, tool uses, duration), role, model and result for the ledger, plus any `LESSON:` lines it returned.
+5. After every Agent result, note its usage numbers (usage, tool uses, duration), role, model and result for the ledger, plus any `LESSON:` lines it returned.
 
 ## Step 5 — Quality gate
-- Every video/design deliverable gets a `library/scorecard.md` score (0–20). At Draft the front desk scores it from the storyboard and any stills. At Balanced/Polished the reviewer scores it. Below the pass bar → one fix round before delivery.
+- Every video/design deliverable gets a `library/scorecard.md` score (0–20). At Draft the front desk scores it from the storyboard and any stills. At Balanced/Polished the reviewer scores it. Below the quality bar → one fix round before delivery.
 - Draft: no review; you check the agent's return lines against the acceptance criteria.
-- Balanced: one `reviewer` pass on the main deliverable; if REVISE, one revision by the original agent.
-- Polished: `reviewer` (and `security-engineer` for code touching auth/data) → revision → final review. Max 2 revision loops, then report what is still open.
+- Balanced: one `reviewer` round on the main deliverable; if REVISE, one revision by the original agent.
+- Polished: `reviewer` (and `security-engineer` for code touching access control or data) → revision → final review. Max 2 revision loops, then report what is still open.
 
 ## Step 6 — Report to the user
-≤12 lines: what was made (file paths), who did what (role + model + tokens), what was verified, what is open, and one cost line: `Agent tokens: N · cost units: C vs baseline B (saved X% by routing)` per `reference/ledger-format.md`.
+≤12 lines: what was made (file paths), who did what (role + model + usage), what was verified, what is open, and one cost line: `Agent usage: N · cost units: C vs baseline B (saved X% by routing)` per `reference/ledger-format.md`.
 Then run the feedback form from `../rate/SKILL.md`: a numeric 1–5 overall rating, aspects and a comment, followed by a SEPARATE "What next?" question (Done / Small tweaks / Rework / Later). The rating is what the team learns from; only the "What next?" answer starts new work.
 
 ## Step 7 — Save notes (only if the user agreed in step 0)
@@ -78,4 +78,4 @@ In the entity folder (if new, copy the starter files from `../entity/template/` 
 - **Craft learning** (creative/video tasks): in the notes folder's `library/techniques.md`, add `<task-id> (<rating>)` to the `used` column of each technique the job used. If the job invented a new technique, add it as a new row with "(ours)" in the refs column. When the user later rates the job, replace `pending` with the rating.
 - **Reusable pieces**: for each `PROMOTE:` line, list the file path in the report and add it to `<data>/entities/<slug>/knowledge.md` so the next job can start from it.
 - **Score**: write the scorecard total to the `score` column of `tasks.csv`.
-Never store secrets, credentials or personal data about private individuals in any notes file.
+Never store private access details or personal data about private individuals in any notes file.

@@ -7,7 +7,7 @@ knowledge and code**, not the AI model's weights:
 |---|---|---|
 | Training example | One finished task (episode) | `ledger/tasks.csv`, `ledger/steps.csv` |
 | Actions taken | Decisions: team, model per role, level, recipe version, techniques | `ledger/decisions.csv` |
-| Reward / loss | Numeric rating 1–5 (feedback form) + scorecard score − token-cost penalty | averaged by the rule in `ledger-format.md` |
+| Reward / loss | Numeric rating 1–5 (feedback form) + scorecard score − usage-cost penalty | averaged by the rule in `ledger-format.md` |
 | Model / policy | What /shak recommends next time (best team, model, recipe, technique) | `policy.md` |
 | Exploration vs exploitation | Tries a cheaper team sometimes, then keeps the winners | `policy.md` |
 | Learned procedures | Recipes: the step-by-step way that worked for a task type | `recipes/<task-type>.md` |
@@ -20,11 +20,11 @@ knowledge and code**, not the AI model's weights:
 
 **After working**, end your return with any of these lines that apply (each ≤1 line):
 - `LESSON: <reusable craft lesson for your role>`
-- `KNOWLEDGE: <durable fact about this entity/codebase that would save the next agent time>`. Examples: "tests: `pnpm test -- <file>`, ~20 s"; "auth lives in src/server/auth/*".
+- `KNOWLEDGE: <durable fact about this entity/codebase that would save the next agent time>`. Examples: "tests: `pnpm test -- <file>`, ~20 s"; "billing lives in src/server/billing/*".
 - `RECIPE: <step that should be added to, removed from or changed in this task type's recipe, and why>`
 - `PROMOTE: <path> — <reusable script/snippet/prompt and what it does>`
 - `SELF-SCORE: <n>/<max> — <weakest item>` against the task type's scorecard
-- `COST-NOTE: <where tokens were wasted and how to avoid it next time>`
+- `COST-NOTE: <where usage was wasted and how to avoid it next time>`
 
 Keep it honest. A lesson that isn't reusable is noise and the front desk will drop it.
 

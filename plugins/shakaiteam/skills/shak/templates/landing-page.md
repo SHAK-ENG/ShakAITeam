@@ -17,7 +17,7 @@ Acceptance criteria (base):
 1. Value proposition understandable in 5 seconds (headline + subhead).
 2. One primary CTA, repeated at top and bottom.
 3. Responsive at 375 px and 1440 px; WCAG AA contrast.
-4. Uses brand tokens; no lorem ipsum left.
+4. Uses brand styles; no lorem ipsum left.
 5. Title + meta description set.
 
 Ask first (if unknown): page goal, tech stack, sections beyond default.

@@ -11,16 +11,16 @@ All of this lives in the notes folder the user agreed to, never inside the plugi
 ```
 Create missing files with just their header line.
 
-## Where token numbers come from
-Every Agent tool result ends with a usage block (total tokens, tool uses, duration). Record those numbers exactly — never estimate an agent's tokens. The front desk's own tokens are not visible to it; log them as `n/a` (the user can see the session total in the app's usage view).
+## Where usage numbers come from
+Every Agent tool result ends with a usage block (total usage, tool uses, duration). Record those numbers exactly — never estimate an agent's usage. The front desk's own usage is not visible to it; log them as `n/a` (the user can see the session total in the app's usage view).
 
 ## steps.csv
-`task_id,date,step,role,level,model,tokens,tool_uses,duration_s,result`
+`task_id,date,step,role,level,model,usage,tool_uses,duration_s,result`
 - `result`: done | escalated | revised | failed
 - `task_id`: `YYYYMMDD-HHMM-<task-type>`
 
 ## tasks.csv
-`task_id,date,entity,task_type,complexity,polish,team,questions_asked,agent_tokens,cost_units,baseline_units,saved_pct,revisions,escalations,rating,score`
+`task_id,date,entity,task_type,complexity,polish,team,questions_asked,agent_usage,cost_units,baseline_units,saved_pct,revisions,escalations,rating,score`
 - `team`: roles joined by `>`, e.g. `creative-director>video-producer>reviewer`
 - `rating`: 1–5 from the feedback form (`/shakaiteam:rate`), or `pending` / `skipped`. Older word ratings map as good=4, fixes=3, redo=1.
 - `ledger/feedback.csv`: `task_id,date,overall,aspects,comment`: the full form answers (aspects as `name:score;…`).
@@ -43,8 +43,8 @@ After each rating, recompute only the row for that task's `<task_type>/<polish>`
 - **proven**: every other team with 2+ rated tasks.
 Show the counts. Never state a recommendation from fewer than 2 rated tasks.
 
-## Cost units (so tokens on different models compare fairly)
-`cost_units = Σ step tokens × weight(model)`, weights from `cost-weights.md`.
+## Cost units (so usage on different models compares fairly)
+`cost_units = Σ step usage × weight(model)`, weights from `cost-weights.md`.
 Default file content (relative, input+output blended; the user should update it from the current Anthropic pricing page):
 ```
 haiku: 1
@@ -54,9 +54,9 @@ fable: 8
 ```
 
 ## Baseline (what "saved" means)
-`baseline_units` = the same agent tokens as if every step had run on the session's top model (opus, or fable if it was used anywhere) = `agent_tokens × weight(top model)`.
+`baseline_units` = the same agent usage as if every step had run on the session's top model (opus, or fable if it was used anywhere) = `agent_usage × weight(top model)`.
 `saved_pct = 1 − cost_units / baseline_units`.
-This measures savings from **routing** only. Savings from fewer questions, saved memory and fewer retries show up as **falling agent_tokens per task type over time**, which /shakaiteam:stats reports as the trend. Say this plainly whenever reporting savings; never claim more.
+This measures savings from **routing** only. Savings from fewer questions, saved memory and fewer retries show up as **falling agent_usage per task type over time**, which /shakaiteam:stats reports as the trend. Say this plainly whenever reporting savings; never claim more.
 
 ## Lessons (how the team learns)
 Agents may end their return with lines `LESSON: <one reusable sentence>` (e.g. "LESSON: in this repo run tests with `npm test -- <path>`, the full suite takes 4 min").

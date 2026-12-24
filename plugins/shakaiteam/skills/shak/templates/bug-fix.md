@@ -13,7 +13,7 @@ Default complexity: C1 if cause is known and local; C2 typical; C3 if intermitte
 
 Acceptance criteria (base):
 1. Root cause identified and stated in one line.
-2. A test that failed before the fix passes after it.
-3. Related tests pass; no unrelated changes.
+2. A test that failed before the fix succeeds after it.
+3. Related tests succeed; no unrelated changes.
 
 Ask first (if unknown): expected vs actual behaviour, how to reproduce. Never ask for something visible in the error text or repo.

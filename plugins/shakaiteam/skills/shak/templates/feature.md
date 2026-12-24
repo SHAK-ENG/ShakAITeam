@@ -1,6 +1,6 @@
 # Task type: feature
 Deliverable: working code + tests (+ short spec for C3/C4).
-Default complexity: C2; C3 if it spans modules or adds an integration; C4 if it changes architecture, auth or data model.
+Default complexity: C2; C3 if it spans modules or adds an integration; C4 if it changes architecture, access control or data model.
 
 | Parameter | Required | Default | Infer from |
 |---|---|---|---|
@@ -14,8 +14,8 @@ Default complexity: C2; C3 if it spans modules or adds an integration; C4 if it 
 
 Acceptance criteria (base):
 1. Each stated criterion demonstrably works (test or repro).
-2. Existing tests still pass (narrowest relevant suite).
+2. Existing tests still succeed (narrowest relevant suite).
 3. Follows existing code patterns; no unrelated changes.
-4. No secrets in code; inputs validated at boundaries.
+4. No private values in code; inputs validated at boundaries.
 
 Ask first (if unknown): the user-visible outcome, where it lives, acceptance criteria. Use `scout` (haiku) to answer "where" instead of asking when the repo is available.

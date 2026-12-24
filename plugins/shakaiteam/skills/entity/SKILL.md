@@ -28,4 +28,4 @@ Starter files are in `template/` next to this SKILL.md.
 - **delete <name>** — confirm once, then remove that entity's folder and its INDEX line.
 - **tidy <name>** — dedupe learnings, compress history older than the last 10 entries into ≤5 summary lines, enforce the line limits.
 
-Rules: keep files terse (facts, not prose). Never store credentials, payment data, or personal data about private individuals. Asset files (logos, videos) are referenced by path, never copied into memory.
+Rules: keep files terse (facts, not prose). Never store private access details, payment data, or personal data about private individuals. Asset files (logos, videos) are referenced by path, never copied into memory.

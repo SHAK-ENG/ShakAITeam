@@ -1,18 +1,16 @@
 {
   "name": "shakaiteam",
   "version": "0.6.0",
-  "description": "A token-efficient team of 19 specialist agents. Describe a job in plain words, answer a few click questions, approve the team, and each step runs on the cheapest model that can do it well.",
+  "description": "A team of 19 specialist agents that makes your Claude usage go further. Describe a job in plain words, answer a few click questions, approve the team, and each step runs on the cheapest model that can do it well.",
   "author": {
     "name": "ShakAITeam"
   },
   "license": "MIT",
   "keywords": [
     "agents",
-    "token-efficiency",
+    "usage-saving",
     "orchestration",
     "team",
     "productivity"
-  ],
-  "homepage": "https://github.com/SHAK-ENG/ShakAITeam",
-  "repository": "https://github.com/SHAK-ENG/ShakAITeam"
+  ]
 }

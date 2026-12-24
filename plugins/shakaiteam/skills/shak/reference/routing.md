@@ -12,7 +12,7 @@
 | Polish | Meaning | Review |
 |---|---|---|
 | **Draft** | Fast and cheap; good enough to react to | none |
-| **Balanced** | Production-ready for normal work (default) | 1 reviewer pass |
+| **Balanced** | Production-ready for normal work (default) | 1 reviewer round |
 | **Polished** | Best possible; cost is secondary | review → revise → final review |
 
 Recommend: C1→Draft, C2→Balanced, C3→Balanced, C4→Polished.
@@ -20,7 +20,7 @@ Recommend: C1→Draft, C2→Balanced, C3→Balanced, C4→Polished.
 ## 3. Engineer level by complexity
 C1 → engineer-junior · C2 → engineer-mid · C3 → engineer-senior · C4 → engineer-principal designs, engineer-senior/mid implement.
 
-## 4. Model per role and polish (pass as the Agent `model` override)
+## 4. Model per role and polish (set as the Agent `model` override)
 | Role tier | Draft | Balanced | Polished |
 |---|---|---|---|
 | Finders & admin (scout, project-manager, technical-writer, engineer-junior) | haiku | haiku | sonnet |
@@ -45,4 +45,4 @@ Rule of thumb: spend the expensive model on **one** step — the decision or the
 ## 6. Cost guards
 - Never dispatch an agent for something you can answer in one line from the brief.
 - Prefer one agent doing two small related steps over two handoffs.
-- Pass summaries + file paths between agents, never full outputs.
+- Hand over summaries + file paths between agents, never full outputs.
