@@ -1,6 +1,6 @@
 ---
 name: rate
-description: "ShakAITeam feedback form — rates a finished task with numbers (1–5 overall plus optional aspect scores and a comment) so the team's learner can train on it. Rating only records how good the work was; it never starts rework by itself. Use at the end of every /shak task, when the user invokes /rate (optionally with a task id), or when the user types a rating like 'rate 4' or '4/5'."
+description: "ShakAITeam feedback form — rates a finished task with numbers (1–5 overall plus optional aspect scores and a comment) so the team can recommend better staffing next time. Rating only records how good the work was; it never starts rework by itself. Use at the end of every /shak task, when the user invokes /rate (optionally with a task id), or when the user types a rating like 'rate 4' or '4/5'."
 argument-hint: "[task-id] [1-5] [optional comment]"
 ---
 
@@ -28,18 +28,19 @@ Q3 **Comment** (header "Comment"), single choice:
 - "No comment" (Recommended), "Spot on — keep this style", "Too slow / too costly", "Missed the brief"
 - Other = free text.
 
-## 3. Record (silent)
+## 3. Record (only if the user keeps a notes folder)
+No notes folder → thank the user, skip to step 4 and record nothing.
 - `ledger/tasks.csv`: set `rating` to the number 1–5. Words in older rows map as good=4, fixes=3, redo=1.
 - Append to `ledger/feedback.csv` (create it with this header): `task_id,date,overall,aspects,comment`. `aspects` = `name:score;…`: selected = 5, typed pairs as given, unselected = blank.
 - A comment that states a preference ("keep this style", "no voice") → entity `learnings.md`, once, no duplicates.
 - If the overall rating is ≤2, add one line to the making role's playbook naming the weakest aspect.
 - Update the technique `used` column and the recipe version entry with the number (e.g. `20261201-1327 (4)`).
-- Run `python3 -I <plugin>/toolkit/learn/learn.py <data folder>`, then the push step of `/shakaiteam:sync`.
+- Update `policy.md` by the rule in `../shak/reference/ledger-format.md`.
 
 ## 4. Then ask what's next (separate AskUserQuestion, 1 question, header "Next")
 - "Done — ship it" (Recommended when overall ≥4)
 - "Small tweaks" → start a revision with the original agent; the brief lists the comment and the weak aspects
-- "Rework" → back to /shak step 3 with the comment as new input; the learner records the rework as its own task
+- "Rework" → back to /shak step 3 with the comment as new input; the rework is recorded as its own task
 - "Later": stop here
 
-Report in ≤2 lines: the rating saved, plus the learner's current recommendation for this task type.
+Report in ≤2 lines: the rating saved, plus the current recommendation for this task type.

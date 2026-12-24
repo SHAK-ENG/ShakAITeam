@@ -2,7 +2,7 @@
 
 Video and design use `scorecard.md` (20 points). Everything else uses the matching card below. The front desk
 (Draft) or the reviewer (Balanced/Polished) scores the work, and the score goes into `tasks.csv` `score`, scaled
-to /20, where it feeds the learner's reward. Pass bar after scaling: Draft ≥14, Balanced ≥16, Polished ≥18.
+to /20, where it is compared across jobs. Pass bar after scaling: Draft ≥14, Balanced ≥16, Polished ≥18.
 
 ## Code (feature, bug-fix)
 | # | Check | 2 = |

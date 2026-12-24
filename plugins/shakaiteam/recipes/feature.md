@@ -1,5 +1,5 @@
 # Recipe: feature
-v1 · seed · not yet proven by rewards. Edit it after every task based on RECIPE: notes.
+v1 · seed · not yet proven by ratings. Edit it after every task based on RECIPE: notes.
 
 1. Load the entity knowledge (stack, commands, module map) and the product spec if there is one.
 2. Plan in ≤5 bullets: the files to touch, data model changes, tests. Senior or principal sign-off only for cross-module or schema changes.

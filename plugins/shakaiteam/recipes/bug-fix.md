@@ -1,5 +1,5 @@
 # Recipe: bug-fix
-v1 · seed · not yet proven by rewards. Edit it after every task based on RECIPE: notes.
+v1 · seed · not yet proven by ratings. Edit it after every task based on RECIPE: notes.
 
 1. Read `entities/<slug>/knowledge.md` for the build and test commands and the module map. Don't re-explore what's there.
 2. Reproduce with the narrowest command; capture the exact failing output (trimmed).

@@ -1,5 +1,5 @@
 # Recipe: research
-v1 · seed · not yet proven by rewards. Edit it after every task based on RECIPE: notes.
+v1 · seed · not yet proven by ratings. Edit it after every task based on RECIPE: notes.
 
 1. Restate the question and what decision it feeds. Set a search budget (e.g. ≤8 searches) before starting.
 2. Primary sources first; record each claim with its source URL.

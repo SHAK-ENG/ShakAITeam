@@ -1,7 +1,7 @@
 {
   "name": "shakaiteam",
-  "version": "0.5.0",
-  "description": "A token-efficient AI R&D organisation that learns: asks instead of needing perfect prompts, remembers each brand across sessions (synced to your private repo), studies reference videos into a technique library, reuses its own toolkit, and scores its work so it improves with every job.",
+  "version": "0.6.0",
+  "description": "A token-efficient team of 19 specialist agents. Describe a job in plain words, answer a few click questions, approve the team, and each step runs on the cheapest model that can do it well.",
   "author": {
     "name": "ShakAITeam"
   },
@@ -10,11 +10,9 @@
     "agents",
     "token-efficiency",
     "orchestration",
-    "memory",
     "team",
-    "r-and-d",
-    "learning",
-    "video",
-    "motion-graphics"
-  ]
+    "productivity"
+  ],
+  "homepage": "https://github.com/SHAK-ENG/ShakAITeam",
+  "repository": "https://github.com/SHAK-ENG/ShakAITeam"
 }

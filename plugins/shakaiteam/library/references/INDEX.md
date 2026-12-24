@@ -1,6 +1,6 @@
 # Reference library — what the team has studied
 
-One row per reference video. Numbers come from `toolkit/analyze/analyze_video.py` (full data in `data/<id>.json`).
+One row per reference video. Numbers were measured from the videos.
 "Onsets/s" = sound hits per second (how busy the sound design is). The hard-cut counter misses motion-graphics
 transitions, so read "cuts/s" as *hard* cuts only.
 Never copy a reference's text, handles, characters or layout 1:1. Learn the technique, then make it ours.

@@ -57,7 +57,14 @@ claude plugin install shakaiteam@shakaiteam
 ```
 Or, inside a Claude Code session: `/plugin marketplace add SHAK-ENG/ShakAITeam`, then `/plugin install shakaiteam@shakaiteam`.
 
-> **Private repo:** testers must be added as collaborators, and Git on their machine must be signed in to GitHub (e.g. run `gh auth login` once, or use Git Credential Manager) so Claude Code can clone it.
+**Two editions, same 19 agents:**
+
+| Edition | Folder | Where you get it | Extras |
+|---|---|---|---|
+| Full | `plugins/shakaiteam-full/` | This GitHub marketplace (the commands above) | Automatic memory sync to your private repo, Python learner, video toolkit |
+| Directory | `plugins/shakaiteam/` | Anthropic's plugin directory, once listed | Text only: no hooks, scripts or downloads. Notes stay on your computer, and only if you agree |
+
+Both use the name `shakaiteam`, so install one of them, not both. The rest of this README describes the full edition.
 
 **From a local folder** (for trying it out or development):
 ```bash
@@ -68,7 +75,7 @@ claude plugin install shakaiteam@shakaiteam
 ```
 Or load it for a single session without installing:
 ```bash
-claude --plugin-dir ./ShakAITeam/plugins/shakaiteam
+claude --plugin-dir ./ShakAITeam/plugins/shakaiteam-full
 ```
 
 Restart Claude Code after installing. Then check that `/shakaiteam:team` works.
@@ -107,7 +114,7 @@ weights don't change. What learns is the team's **decisions, procedures, knowled
 All 19 agents end every job with `LESSON / KNOWLEDGE / RECIPE / PROMOTE / SELF-SCORE / COST-NOTE` lines
 (`skills/shak/reference/learning-protocol.md`). The front desk files them, logs the decisions, and retrains when
 you rate the job. `/stats` shows the learning curve, and `/retro` turns it into approved changes.
-The learner is tested: `python3 -I plugins/shakaiteam/toolkit/learn/learn.py --selftest` simulates 40 tasks × 10 runs
+The learner is tested: `python3 -I plugins/shakaiteam-full/toolkit/learn/learn.py --selftest` simulates 40 tasks × 10 runs
 and checks that it finds the cheaper team that is just as good.
 
 **Memory sets itself up.** Install the plugin and the first session creates your team memory automatically. On your first `/shakaiteam:shak`, one click creates your own private `shakaiteam-memory` repo on GitHub. After that, every session start pulls it and every session end backs it up. For zero clicks, set `SHAKAITEAM_AUTO_CREATE=1`. Each user gets their own private memory; nobody else's data is ever shared.
@@ -146,7 +153,8 @@ Each entity has `profile.md`, `brand.md`, `learnings.md` and `history.md`, all s
 ```
 ShakAITeam/
 ├─ .claude-plugin/marketplace.json      ← makes this repo installable as a marketplace
-└─ plugins/shakaiteam/
+├─ plugins/shakaiteam/                  ← directory edition (Markdown only)
+└─ plugins/shakaiteam-full/             ← full edition
    ├─ .claude-plugin/plugin.json
    ├─ agents/                           ← 19 role agents
    └─ skills/

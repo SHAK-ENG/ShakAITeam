@@ -1,8 +1,8 @@
 # Ledger, cost units and team learning
 
-All of this lives in the user's data folder, never inside the plugin, so plugin updates never erase it:
+All of this lives in the notes folder the user agreed to, never inside the plugin, so plugin updates never erase it:
 ```
-<user home>/.claude/shakaiteam/
+<data>/                     <user home>/.claude/shakaiteam/ or ./.shakaiteam/
   ledger/tasks.csv          one row per task          (the tracker)
   ledger/steps.csv          one row per agent step    (who spent what)
   playbooks/<role>.md       lessons each role has learned (≤25 lines each)
@@ -26,14 +26,22 @@ Every Agent tool result ends with a usage block (total tokens, tool uses, durati
 - `ledger/feedback.csv`: `task_id,date,overall,aspects,comment`: the full form answers (aspects as `name:score;…`).
 - `score`: `library/scorecard.md` total 0–20 for video/design work, empty otherwise. Older rows without the column count as empty.
 
-## decisions.csv (what the learner learns from)
+## decisions.csv (what ratings are compared across)
 `task_id,dimension,context,choice`, one row per decision the front desk made for the task:
 - `team`, context `<task_type>/<polish>`, choice = the team string (e.g. `creative-director>video-producer@opus`)
 - `model`, context `<role>/<task_type>`, choice = the model
 - `level`, context `<task_type>`, choice = the engineer level
 - `recipe`, context `<task_type>`, choice = `v<n>`
 - `technique`, context `<entity>`, choice = the technique id (creative tasks)
-`toolkit/learn/learn.py <data>` turns tasks.csv (rating, score, cost) + decisions.csv into `policy.json` / `policy.md`.
+
+## policy.md (what the team recommends next time)
+After each rating, recompute only the row for that task's `<task_type>/<polish>` from `tasks.csv`:
+`| context | team | tasks | avg rating | avg cost units | status |`
+- **banned**: 2+ rated tasks and at least half of them rated ≤2.
+- **explore**: fewer than 2 rated tasks.
+- **recommend**: among teams with 2+ rated tasks, not banned, and an average rating within 0.3 of the best one, the team with the lowest average cost units. One per context.
+- **proven**: every other team with 2+ rated tasks.
+Show the counts. Never state a recommendation from fewer than 2 rated tasks.
 
 ## Cost units (so tokens on different models compare fairly)
 `cost_units = Σ step tokens × weight(model)`, weights from `cost-weights.md`.
@@ -53,7 +61,7 @@ This measures savings from **routing** only. Savings from fewer questions, saved
 ## Lessons (how the team learns)
 Agents may end their return with lines `LESSON: <one reusable sentence>` (e.g. "LESSON: in this repo run tests with `npm test -- <path>`, the full suite takes 4 min").
 Front desk handling:
-1. Keep lessons that would help a future task of the same role; drop one-offs and anything containing secrets or personal data.
+1. Keep lessons that would help a future task of the same role; drop one-offs and anything containing private or personal data.
 2. Entity-specific lessons → that entity's `learnings.md`; general craft lessons → `playbooks/<role>.md` as `YYYY-MM-DD | lesson`.
 3. Replace an older contradicting lesson instead of appending. Keep each playbook ≤25 lines (merge or drop the weakest).
 When briefing a role, include at most 5 playbook lines relevant to this task under "Team lessons".
